@@ -152,9 +152,11 @@ export default function HomePage() {
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-600 to-slate-900 flex items-center justify-center text-white font-black text-lg shadow-md">
-              VZA
-            </div>
+            <img
+  src="/logo.png"
+  alt="VZA.VN Logo"
+  className="w-12 h-12 rounded-xl object-cover shadow-md border border-slate-200"
+/>
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-xl font-extrabold tracking-tight text-slate-900">
