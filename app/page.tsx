@@ -47,52 +47,42 @@ export default function HomePage() {
   const t = {
     topTagline: {
       vi: "VZA.VN — Hệ thống Thương mại Điện tử B2B Máy Chủ, Máy Trạm, Thiết Bị Mạng & Hạ Tầng Phòng Máy",
-      zh: "VZA.VN — 企业级服务器、工作站、网络设备与数据中心基础设施B2B采购平台",
       en: "VZA.VN — Enterprise B2B Portal for Servers, Workstations, Networking & Data Center Infrastructure",
     },
     heroBadge: {
       vi: "GIẢI PHÁP HẠ TẦNG CNTT & TRUNG TÂM DỮ LIỆU TOÀN DIỆN",
-      zh: "企业级IT算力底座与数据中心基础设施一站式供应",
       en: "COMPLETE ENTERPRISE IT & DATA CENTER INFRASTRUCTURE",
     },
     heroTitle: {
       vi: "Cung Cấp Máy Chủ Server, Workstation & Hạ Tầng Phòng Máy Chuẩn Doanh Nghiệp",
-      zh: "专业提供服务器、图形工作站、企业网络与机房精密基础设施",
       en: "Enterprise Servers, Workstations, Networking & Data Center Solutions",
     },
     heroDesc: {
       vi: "Phân phối chính hãng & tùy chỉnh cấu hình theo yêu cầu (CTO): Máy chủ Tháp/Rack/GPU AI, Máy trạm CAD/3D, Switch/Router/Quản lý hành vi mạng, RAM/SSD Server và Điều hòa chính xác, UPS, Tủ Rack.",
-      zh: "涵盖塔式/机架式/GPU/模块化/边缘服务器、专业工作站、交换路由与上网行为管理、服务器内存存储及精密空调、UPS电源、标准机柜。",
       en: "Full lineup of Tower/Rack/GPU/Modular/Edge Servers, Workstations, Switches/Routers/Access Audit, ECC Memory/Enterprise Storage, Precision Cooling, Online UPS & Server Racks.",
     },
     searchPlaceholder: {
       vi: "Tìm theo tên thiết bị, mã Part Number, cấu hình (VD: Rack 2U, GPU, DDR5, UPS, 42U)...",
-      zh: "搜索产品名称、型号、配置关键词 (例如: 机架式服务器, GPU, 交换机, 内存, 精密空调, 42U)...",
       en: "Search by model, part number, or spec (e.g. Rack 2U, GPU, Switch, DDR5, UPS, 42U)...",
     },
     allCategories: {
-      vi: "Tất cả 5 Nhóm Ngành (16 SP mẫu)",
-      zh: "全部五大核心产品线",
+      vi: "Tất cả 5 Nhóm Ngành",
       en: "All 5 Core Categories",
     },
     allSubCategories: {
       vi: "Tất cả danh mục con",
-      zh: "全部子分类",
       en: "All Subcategories",
     },
     requestQuote: {
-      vi: "Báo giá / Đặt cấu hình",
-      zh: "立即询价 / 定制配置",
-      en: "Request Quote / CTO",
+      vi: "Yêu cầu báo giá dự án (RFQ)",
+      en: "Request Project Quote",
     },
     ctoTitle: {
       vi: "Bộ Xây Dựng Cấu Hình Máy Chủ Nhanh (CTO Server Builder)",
-      zh: "服务器快速按需定制配置器 (CTO Configurator)",
       en: "Quick CTO Server Configurator",
     },
     ctoSubtitle: {
       vi: "Chọn thông số dự án của bạn để kỹ sư VZA.VN gửi báo giá & Datasheet chi tiết trong 15 phút",
-      zh: "选择您的算力与存储需求，VZA技术工程师将在15分钟内出具详细配置单与报价",
       en: "Select your target specs to receive a tailored BOM & formal quotation within 15 minutes",
     },
   };
@@ -124,7 +114,6 @@ export default function HomePage() {
       const matchSearch =
         !q ||
         item.name.vi.toLowerCase().includes(q) ||
-        item.name.zh.toLowerCase().includes(q) ||
         item.name.en.toLowerCase().includes(q) ||
         item.partNumber.toLowerCase().includes(q) ||
         item.brand.toLowerCase().includes(q) ||
@@ -162,7 +151,6 @@ export default function HomePage() {
       {/* 2. MAIN HEADER */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-          {/* Brand Logo */}
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-600 to-slate-900 flex items-center justify-center text-white font-black text-lg shadow-md">
               VZA
@@ -177,12 +165,11 @@ export default function HomePage() {
                 </span>
               </div>
               <p className="text-xs text-slate-500">
-                服务器 • 工作站 • 网络设备 • 服务器配件 • 基础设施
+                Enterprise Servers • Workstations • Network & Data Center Infrastructure
               </p>
             </div>
           </div>
 
-          {/* Search Bar */}
           <div className="flex-1 max-w-xl min-w-[260px]">
             <div className="relative">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -205,29 +192,20 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Quick Actions */}
           <div className="flex items-center gap-2.5">
             <a
               href="#cto-builder"
               className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition"
             >
               <SlidersHorizontal className="w-4 h-4 text-sky-600" />
-              {lang === "vi"
-                ? "Tự chọn cấu hình CTO"
-                : lang === "zh"
-                ? "CTO算力配置器"
-                : "CTO Builder"}
+              {lang === "vi" ? "Tự chọn cấu hình CTO" : "CTO Builder"}
             </a>
             <a
               href="#rfq-section"
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition"
             >
               <FileText className="w-4 h-4" />
-              {lang === "vi"
-                ? "Nhận Báo Giá Dự Án"
-                : lang === "zh"
-                ? "获取项目报价单"
-                : "Get Project Quote"}
+              {lang === "vi" ? "Nhận Báo Giá Dự Án" : "Get Project Quote"}
             </a>
           </div>
         </div>
@@ -279,7 +257,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* 3. HERO BANNER & 5-PILLAR MATRIX */}
+      {/* 3. HERO BANNER */}
       <section className="relative bg-gradient-to-b from-slate-900 via-slate-900 to-slate-800 text-white py-12 border-b border-slate-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid lg:grid-cols-12 gap-8 items-center">
@@ -295,14 +273,11 @@ export default function HomePage() {
                 {t.heroDesc[lang]}
               </p>
 
-              {/* Quick Pill Badges of all 15 Subcategories */}
               <div className="pt-2">
                 <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">
                   {lang === "vi"
-                    ? "Danh mục 15 phân khúc chuyên sâu (Bấm để lọc nhanh):"
-                    : lang === "zh"
-                    ? "15大核心细分产品线 (点击快速筛选):"
-                    : "15 Specialized Hardware Sub-Sectors (Click to Filter):"}
+                    ? "Danh mục phân khúc chuyên sâu (Bấm để lọc nhanh):"
+                    : "Specialized Hardware Sub-Sectors (Click to Filter):"}
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {CATEGORIES.flatMap((c) =>
@@ -330,16 +305,11 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Card: 5 Category Overview Matrix */}
             <div className="lg:col-span-5 bg-slate-800/70 border border-slate-700 rounded-2xl p-5 shadow-xl space-y-3">
               <div className="flex items-center justify-between border-b border-slate-700 pb-3">
                 <div>
                   <h2 className="text-sm font-bold text-white uppercase tracking-wider">
-                    {lang === "vi"
-                      ? "Cấu Trúc 5 Ngành Hàng Chủ Lực"
-                      : lang === "zh"
-                      ? "五大核心业务架构"
-                      : "5 Core Hardware Pillars"}
+                    {lang === "vi" ? "Cấu Trúc 5 Ngành Hàng Chủ Lực" : "5 Core Hardware Pillars"}
                   </h2>
                   <p className="text-xs text-slate-400">
                     VZA.VN Enterprise Hardware Ecosystem
@@ -384,44 +354,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. MAIN PRODUCT CATALOG & SUBCATEGORY FILTER */}
+      {/* 4. MAIN PRODUCT CATALOG */}
       <main id="catalog-section" className="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex-1 w-full">
-        {/* Category Header & Subcategory Pills */}
         <div className="bg-white rounded-2xl border border-slate-200 p-5 mb-8 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
             <div>
               <h2 className="text-xl font-extrabold text-slate-900">
-                {currentCategoryObj
-                  ? currentCategoryObj.name[lang]
-                  : t.allCategories[lang]}
+                {currentCategoryObj ? currentCategoryObj.name[lang] : t.allCategories[lang]}
               </h2>
               <p className="text-xs text-slate-500 mt-1">
                 {currentCategoryObj
                   ? currentCategoryObj.description[lang]
                   : lang === "vi"
                   ? "Hiển thị toàn bộ danh mục Máy chủ, Máy trạm, Thiết bị mạng, Linh kiện & Hạ tầng phòng máy"
-                  : lang === "zh"
-                  ? "展示全部服务器、工作站、网络设备、配件与机房基础设施产品"
                   : "Showing all Servers, Workstations, Networking, Components & Infrastructure"}
               </p>
             </div>
             <div className="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">
               {lang === "vi"
                 ? `Hiển thị ${filteredProducts.length} cấu hình tiêu biểu`
-                : lang === "zh"
-                ? `共显示 ${filteredProducts.length} 款代表型号`
                 : `Showing ${filteredProducts.length} configurations`}
             </div>
           </div>
 
-          {/* Subcategory Filter Bar */}
           <div className="pt-4 flex flex-wrap items-center gap-2">
             <span className="text-xs font-semibold text-slate-500 mr-1">
-              {lang === "vi"
-                ? "Phân loại chi tiết:"
-                : lang === "zh"
-                ? "细分品类:"
-                : "Subcategory:"}
+              {lang === "vi" ? "Phân loại chi tiết:" : "Subcategory:"}
             </span>
             <button
               type="button"
@@ -455,7 +413,6 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Product Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProducts.map((product) => (
             <div
@@ -463,7 +420,6 @@ export default function HomePage() {
               className="bg-white rounded-2xl border border-slate-200 hover:border-sky-500/70 shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group"
             >
               <div>
-                {/* Card Top Metadata */}
                 <div className="px-5 pt-4 pb-3 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-1 rounded-md border border-sky-200">
                     {product.subCategoryLabel[lang]}
@@ -480,7 +436,6 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Product Body */}
                 <div className="p-5 space-y-3.5">
                   <div className="text-xs font-semibold text-slate-400 uppercase">
                     {product.brand}
@@ -493,7 +448,6 @@ export default function HomePage() {
                     {product.highlight[lang]}
                   </p>
 
-                  {/* Technical Specs List */}
                   <ul className="space-y-1.5 pt-1">
                     {product.specs.map((spec, i) => (
                       <li
@@ -508,7 +462,6 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Card Footer CTA */}
               <div className="p-5 pt-3 border-t border-slate-100 bg-slate-50/40 flex items-center justify-between gap-3">
                 <div>
                   <div className="text-xs text-slate-400">
@@ -533,7 +486,7 @@ export default function HomePage() {
         </div>
       </main>
 
-      {/* 5. QUICK CTO SERVER CONFIGURATOR SECTION */}
+      {/* 5. CTO BUILDER */}
       <section
         id="cto-builder"
         className="bg-slate-900 text-white py-12 border-t border-slate-800"
@@ -554,66 +507,66 @@ export default function HomePage() {
           <div className="grid md:grid-cols-4 gap-4 bg-slate-800/90 p-6 rounded-2xl border border-slate-700">
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-2">
-                1. Kiểu dáng Máy chủ / 机箱形态
+                1. Form Factor
               </label>
               <select
                 value={ctoFormFactor}
                 onChange={(e) => setCtoFormFactor(e.target.value)}
                 className="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm text-white"
               >
-                <option value="Tower 5U">Tower Server (塔式服务器)</option>
-                <option value="Rack 1U">Rack Server 1U (1U机架式)</option>
-                <option value="Rack 2U">Rack Server 2U (2U机架式)</option>
-                <option value="GPU Server 4U">GPU Server 4U (4U 8卡GPU服务器)</option>
-                <option value="Modular 2U4N">Modular 2U 4-Node (模块化服务器)</option>
-                <option value="Edge Server">Edge Server (边缘服务器)</option>
+                <option value="Tower 5U">Tower Server (5U)</option>
+                <option value="Rack 1U">Rack Server (1U)</option>
+                <option value="Rack 2U">Rack Server (2U)</option>
+                <option value="GPU Server 4U">GPU AI Server (4U 8-GPU)</option>
+                <option value="Modular 2U4N">Modular Node (2U 4-Node)</option>
+                <option value="Edge Server">Edge Industrial Server</option>
               </select>
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-2">
-                2. Vi xử lý CPU / 处理器配置
+                2. Processor CPU
               </label>
               <select
                 value={ctoCpuCount}
                 onChange={(e) => setCtoCpuCount(e.target.value)}
                 className="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm text-white"
               >
-                <option value="Single Xeon Silver">1x Intel Xeon Silver (12C-16C)</option>
-                <option value="Dual Socket (2 CPU)">2x Intel Xeon Gold (32C-64C)</option>
+                <option value="Single Xeon Silver">1x Intel Xeon Silver</option>
+                <option value="Dual Socket (2 CPU)">2x Intel Xeon Gold (Dual Socket)</option>
                 <option value="Dual Xeon Platinum">2x Intel Xeon Platinum (AI/HPC)</option>
-                <option value="Dual AMD EPYC">2x AMD EPYC 9004 Series</option>
+                <option value="Dual AMD EPYC">2x AMD EPYC Series</option>
               </select>
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-2">
-                3. Bộ nhớ RAM ECC / 内存容量
+                3. Memory RAM ECC
               </label>
               <select
                 value={ctoRamSize}
                 onChange={(e) => setCtoRamSize(e.target.value)}
                 className="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm text-white"
               >
-                <option value="64GB DDR5 ECC">64GB (2x 32GB) DDR5 ECC RDIMM</option>
-                <option value="128GB DDR5 ECC">128GB (4x 32GB) DDR5 ECC RDIMM</option>
-                <option value="256GB DDR5 ECC">256GB (4x 64GB) DDR5 ECC RDIMM</option>
-                <option value="512GB+ DDR5 ECC">512GB - 2TB DDR5 Enterprise</option>
+                <option value="64GB DDR5 ECC">64GB DDR5 ECC RDIMM</option>
+                <option value="128GB DDR5 ECC">128GB DDR5 ECC RDIMM</option>
+                <option value="256GB DDR5 ECC">256GB DDR5 ECC RDIMM</option>
+                <option value="512GB+ DDR5 ECC">512GB - 2TB Enterprise</option>
               </select>
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-2">
-                4. Lưu trữ RAID / 企业级存储
+                4. Enterprise Storage
               </label>
               <select
                 value={ctoStorage}
                 onChange={(e) => setCtoStorage(e.target.value)}
                 className="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm text-white"
               >
-                <option value="2x 960GB SSD + 4x 8TB SAS">2x 960GB SSD + 4x 8TB SAS HDD</option>
-                <option value="4x 1.92TB NVMe Enterprise">4x 1.92TB NVMe U.2 Enterprise</option>
-                <option value="8x 3.84TB NVMe RAID 10">8x 3.84TB NVMe All-Flash Array</option>
+                <option value="2x 960GB SSD + 4x 8TB SAS">2x SSD + 4x SAS HDD</option>
+                <option value="4x 1.92TB NVMe Enterprise">4x 1.92TB NVMe U.2</option>
+                <option value="8x 3.84TB NVMe RAID 10">8x 3.84TB NVMe All-Flash</option>
                 <option value="12x 16TB SAS Enterprise">12x 16TB Enterprise Storage</option>
               </select>
             </div>
@@ -621,79 +574,70 @@ export default function HomePage() {
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-4 bg-sky-950/60 border border-sky-500/30 rounded-xl px-5 py-3.5">
             <div className="text-xs sm:text-sm text-sky-200">
-              <strong className="text-white">Cấu hình đang chọn:</strong>{" "}
+              <strong className="text-white">Selected Spec:</strong>{" "}
               {ctoFormFactor} • {ctoCpuCount} • {ctoRamSize} • {ctoStorage}
             </div>
             <a
               href="#rfq-section"
               className="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition"
             >
-              {lang === "vi"
-                ? "Gửi Yêu Cầu Báo Giá Cấu Hình Này"
-                : lang === "zh"
-                ? "提交此CTO配置询价"
-                : "Submit This CTO Configuration"}
+              {lang === "vi" ? "Gửi Yêu Cầu Báo Giá Cấu Hình Này" : "Submit This Configuration"}
             </a>
           </div>
         </div>
       </section>
 
-      {/* 6. B2B ADVANTAGES & RFQ FORM */}
+      {/* 6. RFQ FORM */}
       <section id="rfq-section" className="py-12 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8">
           <div className="lg:col-span-6 space-y-6">
             <h2 className="text-2xl font-extrabold text-slate-900">
               {lang === "vi"
                 ? "Tiêu Chuẩn Cung Ứng Hạ Tầng CNTT B2B Tại VZA.VN"
-                : lang === "zh"
-                ? "VZA.VN 企业级IT与机房工程服务标准"
                 : "Why Enterprise Clients Choose VZA.VN"}
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
                 <BadgeCheck className="w-6 h-6 text-sky-600 mb-2" />
-                <h3 className="text-sm font-bold">Chứng nhận CO/CQ & Hóa đơn VAT</h3>
+                <h3 className="text-sm font-bold">CO/CQ & VAT Invoice</h3>
                 <p className="text-xs text-slate-600 mt-1">
-                  Đầy đủ hồ sơ nhập khẩu chính ngạch, CO/CQ, Packing List phục vụ đấu thầu dự án và nhà máy FDI.
+                  Full import documentation, CO/CQ, and VAT invoices for enterprise projects & FDI factories.
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
                 <Building2 className="w-6 h-6 text-sky-600 mb-2" />
-                <h3 className="text-sm font-bold">Thiết kế trọn gói Phòng Server</h3>
+                <h3 className="text-sm font-bold">Data Center Turnkey</h3>
                 <p className="text-xs text-slate-600 mt-1">
-                  Tư vấn đồng bộ từ Tủ Rack, UPS, Điều hòa chính xác đến Switch Core, Tường lửa và cụm Server ảo hóa.
+                  Complete setup from Racks, UPS, Precision Cooling to Core Switches and Server clusters.
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
                 <Truck className="w-6 h-6 text-sky-600 mb-2" />
-                <h3 className="text-sm font-bold">Giao hàng & Lắp đặt tận nơi</h3>
+                <h3 className="text-sm font-bold">Fast Delivery & Install</h3>
                 <p className="text-xs text-slate-600 mt-1">
-                  Kho hàng Bắc - Nam, hỗ trợ kỹ sư lắp đặt lên tủ Rack, cấu hình RAID, iDRAC/iLO và bàn giao tận nơi.
+                  Nationwide warehouses, professional on-site deployment, RAID setup, and handover.
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
                 <Headphones className="w-6 h-6 text-sky-600 mb-2" />
-                <h3 className="text-sm font-bold">Bảo hành 36 tháng & SLA 24/7</h3>
+                <h3 className="text-sm font-bold">36-Month Warranty & SLA</h3>
                 <p className="text-xs text-slate-600 mt-1">
-                  Hỗ trợ kỹ thuật 24/7, linh kiện RAM/SSD/PSU dự phòng sẵn kho đảm bảo hệ thống chạy liên tục.
+                  24/7 technical support and spare parts inventory ensuring continuous business operations.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Quick RFQ Form */}
           <div className="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
             <h3 className="text-lg font-bold">
               {lang === "vi"
                 ? "Yêu Cầu Báo Giá Dự Án (RFQ) / Tư Vấn Kỹ Thuật"
-                : lang === "zh"
-                ? "在线提交项目询价单 (RFQ)"
                 : "Request a Formal B2B Quotation (RFQ)"}
             </h3>
             <p className="text-xs text-slate-400 mt-1 mb-5">
               {lang === "vi"
                 ? "Gửi danh mục BOM hoặc yêu cầu kỹ thuật, phòng dự án VZA.VN sẽ phản hồi ngay."
-                : "提交您的配置需求或BOM清单，我们的售前工程师将尽快与您联系。"}
+                : "Submit your BOM or specifications for a prompt engineering quotation."}
             </p>
 
             <form
@@ -709,29 +653,29 @@ export default function HomePage() {
                 <input
                   type="text"
                   required
-                  placeholder="Tên công ty / Doanh nghiệp *"
+                  placeholder="Company Name *"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder:text-slate-400"
                 />
                 <input
                   type="tel"
                   required
-                  placeholder="Số điện thoại / Zalo / WeChat *"
+                  placeholder="Phone / Zalo / WhatsApp *"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder:text-slate-400"
                 />
               </div>
               <input
                 type="email"
-                placeholder="Email nhận báo giá PDF & Datasheet"
+                placeholder="Email for PDF Quote & Datasheet"
                 className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder:text-slate-400"
               />
               <textarea
                 rows={3}
                 defaultValue={
                   selectedProductForQuote
-                    ? `Yêu cầu báo giá: ${selectedProductForQuote.name.vi} (${selectedProductForQuote.partNumber})`
+                    ? `RFQ Model: ${selectedProductForQuote.name.vi} (${selectedProductForQuote.partNumber})`
                     : ""
                 }
-                placeholder="Nhập model máy chủ, số lượng RAM/SSD, Switch hoặc công suất UPS / Điều hòa chính xác cần báo giá..."
+                placeholder="Enter server models, RAM/SSD quantity, Switch specs, or UPS capacity..."
                 className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder:text-slate-400"
               />
               <button
@@ -739,18 +683,14 @@ export default function HomePage() {
                 className="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm transition flex items-center justify-center gap-2"
               >
                 <Send className="w-4 h-4" />
-                {lang === "vi"
-                  ? "Gửi Yêu Cầu Báo Giá Ngay"
-                  : lang === "zh"
-                  ? "立即发送询价单"
-                  : "Send RFQ Request"}
+                {lang === "vi" ? "Gửi Yêu Cầu Báo Giá Ngay" : "Send RFQ Request"}
               </button>
             </form>
           </div>
         </div>
       </section>
 
-      {/* Quote Modal if user clicked on a specific product */}
+      {/* Modal */}
       {selectedProductForQuote && (
         <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
@@ -774,7 +714,7 @@ export default function HomePage() {
 
             <div className="text-xs text-slate-600 space-y-1 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
               <div className="font-semibold text-slate-900 mb-1">
-                Thông số kỹ thuật tiêu chuẩn:
+                Standard Specifications:
               </div>
               {selectedProductForQuote.specs.map((s, idx) => (
                 <div key={idx}>• {s}</div>
@@ -794,18 +734,18 @@ export default function HomePage() {
               <input
                 type="text"
                 required
-                placeholder="Họ tên & Đơn vị mua hàng *"
+                placeholder="Full Name & Company *"
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
               />
               <input
                 type="tel"
                 required
-                placeholder="Số điện thoại / Zalo liên hệ *"
+                placeholder="Phone / Zalo *"
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
               />
               <textarea
                 rows={2}
-                placeholder="Ghi chú nâng cấp CPU, RAM, ổ cứng hoặc số lượng cần đặt..."
+                placeholder="Custom upgrade notes (CPU, RAM, HDD) or quantity..."
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
               />
               <div className="flex justify-end gap-2 pt-2">
@@ -814,13 +754,13 @@ export default function HomePage() {
                   onClick={() => setSelectedProductForQuote(null)}
                   className="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold"
                 >
-                  Đóng
+                  Close
                 </button>
                 <button
                   type="submit"
                   className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold"
                 >
-                  Xác nhận gửi báo giá
+                  Submit RFQ
                 </button>
               </div>
             </form>
@@ -828,11 +768,11 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* 7. FOOTER */}
+      {/* FOOTER */}
       <footer className="bg-slate-950 text-slate-400 text-xs py-10 border-t border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <span className="font-bold text-white">VZA.VN</span> — Hệ thống Thương Mại Điện Tử Máy Chủ, Máy Trạm, Thiết Bị Mạng & Hạ Tầng Data Center.
+            <span className="font-bold text-white">VZA.VN</span> — Enterprise B2B E-commerce for Servers, Workstations, Networking & Data Center Infrastructure.
           </div>
           <div>
             © {new Date().getFullYear()} VZA.VN. All rights reserved.
