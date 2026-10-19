@@ -1,506 +1,655 @@
 export type Lang = "vi" | "en";
 
-export interface SubCategory {
+export type BrandOrigin = "china" | "international";
+
+export interface SubCategoryItem {
   id: string;
-  name: Record<Lang, string>;
-  code: string;
+  indexNumber: number;
+  name: {
+    vi: string;
+    en: string;
+  };
 }
 
-export interface CategoryGroup {
+export interface BrandGroup {
+  origin: BrandOrigin;
+  label: {
+    vi: string;
+    en: string;
+  };
+  brands: string[];
+}
+
+export interface CategoryItem {
   id: string;
+  code: string;
   iconName: string;
-  name: Record<Lang, string>;
-  description: Record<Lang, string>;
-  subCategories: SubCategory[];
+  name: {
+    vi: string;
+    en: string;
+  };
+  description: {
+    vi: string;
+    en: string;
+  };
+  subCategories: SubCategoryItem[]; // Menu Cấp 2: Danh mục sản phẩm
+  brandGroups: {
+    china: BrandGroup; // Menu Cấp 3 (1. Thương hiệu Trung Quốc) + Cấp 4
+    international: BrandGroup; // Menu Cấp 3 (2. Thương hiệu Quốc Tế) + Cấp 4
+  };
 }
 
 export interface ProductItem {
   id: string;
   partNumber: string;
-  brand: string;
   categoryId: string;
   subCategoryId: string;
-  name: Record<Lang, string>;
-  subCategoryLabel: Record<Lang, string>;
-  specs: string[];
-  highlight: Record<Lang, string>;
-  priceLabel: Record<Lang, string>;
-  stockStatus: Record<Lang, string>;
+  subCategoryLabel: {
+    vi: string;
+    en: string;
+  };
+  brandOrigin: BrandOrigin;
+  brandOriginLabel: {
+    vi: string;
+    en: string;
+  };
+  brand: string;
   badge?: string;
+  name: {
+    vi: string;
+    en: string;
+  };
+  highlight: {
+    vi: string;
+    en: string;
+  };
+  specs: string[];
+  stockStatus: {
+    vi: string;
+    en: string;
+  };
+  priceLabel: {
+    vi: string;
+    en: string;
+  };
 }
 
-export const CATEGORIES: CategoryGroup[] = [
+export const CATEGORIES: CategoryItem[] = [
   {
-    id: "servers",
-    iconName: "Server",
-    name: { vi: "Máy chủ (Server)", en: "Enterprise Servers" },
+    id: "cat-01",
+    code: "01",
+    iconName: "Zap",
+    name: { vi: "Điện công nghiệp", en: "Industrial Electrical" },
     description: {
-      vi: "Giải pháp máy chủ doanh nghiệp, AI huấn luyện mô hình lớn, ảo hóa và điện toán biên",
-      en: "Enterprise computing, AI training, virtualization & edge servers",
+      vi: "Thiết bị đóng cắt, điều khiển và bảo vệ nguồn điện công nghiệp chuẩn nhà máy",
+      en: "Industrial power distribution, circuit protection, and control equipment",
     },
     subCategories: [
-      { id: "tower-server", code: "TSRV", name: { vi: "Máy chủ dạng tháp", en: "Tower Server" } },
-      { id: "rack-server", code: "RSRV", name: { vi: "Máy chủ lắp Rack", en: "Rack Server" } },
-      { id: "gpu-server", code: "GSRV", name: { vi: "Máy chủ GPU / AI", en: "GPU Server" } },
-      { id: "modular-server", code: "MSRV", name: { vi: "Máy chủ Mô-đun", en: "Modular Server" } },
-      { id: "edge-server", code: "ESRV", name: { vi: "Máy chủ biên (Edge)", en: "Edge Server" } },
+      { id: "cat-01-sub-1", indexNumber: 1, name: { vi: "1. Aptomat (CB)", en: "1. Circuit Breakers (CB)" } },
+      { id: "cat-01-sub-2", indexNumber: 2, name: { vi: "2. Khởi động từ", en: "2. Contactors" } },
+      { id: "cat-01-sub-3", indexNumber: 3, name: { vi: "3. PLC", en: "3. PLC Controllers" } },
+      { id: "cat-01-sub-4", indexNumber: 4, name: { vi: "4. Biến tần", en: "4. Frequency Inverters (VFD)" } },
     ],
+    brandGroups: {
+      china: {
+        origin: "china",
+        label: { vi: "1. Thương hiệu Trung Quốc", en: "1. China Brands" },
+        brands: ["CHINT", "Delixi", "Inovance", "INVT"],
+      },
+      international: {
+        origin: "international",
+        label: { vi: "2. Thương hiệu Quốc Tế", en: "2. International Brands" },
+        brands: ["Siemens", "Schneider", "ABB", "Eaton"],
+      },
+    },
   },
   {
-    id: "workstations",
+    id: "cat-02",
+    code: "02",
     iconName: "Cpu",
-    name: { vi: "Máy trạm (Workstation)", en: "Workstations" },
+    name: { vi: "Tự động hóa", en: "Industrial Automation" },
     description: {
-      vi: "Hiệu năng đồ họa CAD/3D, BIM, dựng phim 8K và mô phỏng kỹ thuật chuyên sâu",
-      en: "Professional CAD/3D rendering, simulation & mobile workstations",
+      vi: "Giải pháp điều khiển tự động hóa dây chuyền, Servo, Robot và màn hình HMI",
+      en: "Factory automation systems, PLC, Servo drives, industrial robots & HMI",
     },
     subCategories: [
-      { id: "tower-ws", code: "TWS", name: { vi: "Máy trạm dạng tháp", en: "Tower Workstation" } },
-      { id: "mobile-ws", code: "MWS", name: { vi: "Máy trạm di động", en: "Mobile Workstation" } },
-      { id: "rack-ws", code: "RWS", name: { vi: "Máy trạm lắp Rack", en: "Rack Workstation" } },
+      { id: "cat-02-sub-1", indexNumber: 1, name: { vi: "1. PLC", en: "1. PLC Systems" } },
+      { id: "cat-02-sub-2", indexNumber: 2, name: { vi: "2. Servo", en: "2. Servo Motors & Drives" } },
+      { id: "cat-02-sub-3", indexNumber: 3, name: { vi: "3. Robot công nghiệp", en: "3. Industrial Robots" } },
+      { id: "cat-02-sub-4", indexNumber: 4, name: { vi: "4. Màn hình HMI", en: "4. HMI Touch Panels" } },
     ],
+    brandGroups: {
+      china: {
+        origin: "china",
+        label: { vi: "1. Thương hiệu Trung Quốc", en: "1. China Brands" },
+        brands: ["Inovance", "Xinje", "HCFA", "Estun"],
+      },
+      international: {
+        origin: "international",
+        label: { vi: "2. Thương hiệu Quốc Tế", en: "2. International Brands" },
+        brands: ["Siemens", "Omron", "Mitsubishi", "Keyence", "FANUC"],
+      },
+    },
   },
   {
-    id: "networking",
-    iconName: "Network",
-    name: { vi: "Thiết bị mạng", en: "Network Equipment" },
+    id: "cat-03",
+    code: "03",
+    iconName: "Gauge",
+    name: { vi: "Khí nén & Thủy lực", en: "Pneumatics & Hydraulics" },
     description: {
-      vi: "Hạ tầng chuyển mạch Core/Access, định tuyến và kiểm soát an ninh băng thông doanh nghiệp",
-      en: "Core/Access switches, enterprise routers & network behavior management",
+      vi: "Hệ thống xi lanh, van điện từ, bộ lọc khí nén và trạm nguồn thủy lực",
+      en: "Pneumatic cylinders, solenoid valves, hydraulic cylinders & power units",
     },
     subCategories: [
-      { id: "switches", code: "SW", name: { vi: "Bộ chuyển mạch Switch", en: "Enterprise Switches" } },
-      { id: "behavior-mgmt", code: "NBM", name: { vi: "Quản lý hành vi mạng", en: "Internet Access Audit / AC" } },
-      { id: "routers", code: "RT", name: { vi: "Bộ định tuyến Router", en: "Enterprise Routers" } },
+      { id: "cat-03-sub-1", indexNumber: 1, name: { vi: "1. Xi lanh khí", en: "1. Pneumatic Cylinders" } },
+      { id: "cat-03-sub-2", indexNumber: 2, name: { vi: "2. Van điện từ", en: "2. Solenoid Valves" } },
+      { id: "cat-03-sub-3", indexNumber: 3, name: { vi: "3. Xi lanh dầu", en: "3. Hydraulic Cylinders" } },
+      { id: "cat-03-sub-4", indexNumber: 4, name: { vi: "4. Trạm thủy lực", en: "4. Hydraulic Power Units" } },
     ],
+    brandGroups: {
+      china: {
+        origin: "china",
+        label: { vi: "1. Thương hiệu Trung Quốc", en: "1. China Brands" },
+        brands: ["AirTAC", "SNS", "EMC"],
+      },
+      international: {
+        origin: "international",
+        label: { vi: "2. Thương hiệu Quốc Tế", en: "2. International Brands" },
+        brands: ["SMC", "Festo", "Parker", "Bosch Rexroth"],
+      },
+    },
   },
   {
-    id: "components",
-    iconName: "HardDrive",
-    name: { vi: "Linh kiện máy chủ", en: "Server Components" },
+    id: "cat-04",
+    code: "04",
+    iconName: "Cog",
+    name: { vi: "Truyền động cơ khí", en: "Mechanical Transmission" },
     description: {
-      vi: "Bộ nhớ RAM ECC RDIMM và ổ cứng SSD/HDD chuẩn Enterprise hoạt động bền bỉ 24/7",
-      en: "ECC RDIMM memory & 24/7 enterprise NVMe/SAS/SATA storage drives",
+      vi: "Vòng bi bạc đạn, dây curoa đồng bộ, xích tải và hộp giảm tốc chính xác",
+      en: "Bearings, timing belts, roller chains, and industrial gearboxes",
     },
     subCategories: [
-      { id: "server-memory", code: "MEM", name: { vi: "Bộ nhớ RAM Server", en: "Server Memory (ECC)" } },
-      { id: "server-storage", code: "STO", name: { vi: "Thiết bị lưu trữ (SSD/HDD)", en: "Enterprise Storage" } },
+      { id: "cat-04-sub-1", indexNumber: 1, name: { vi: "1. Vòng bi (Bạc đạn)", en: "1. Industrial Bearings" } },
+      { id: "cat-04-sub-2", indexNumber: 2, name: { vi: "2. Dây curoa đồng bộ", en: "2. Timing Belts" } },
+      { id: "cat-04-sub-3", indexNumber: 3, name: { vi: "3. Xích công nghiệp", en: "3. Industrial Chains" } },
+      { id: "cat-04-sub-4", indexNumber: 4, name: { vi: "4. Hộp giảm tốc", en: "4. Speed Reducers & Gearboxes" } },
     ],
+    brandGroups: {
+      china: {
+        origin: "china",
+        label: { vi: "1. Thương hiệu Trung Quốc", en: "1. China Brands" },
+        brands: ["HRB", "ZWZ", "LYC", "NGC"],
+      },
+      international: {
+        origin: "international",
+        label: { vi: "2. Thương hiệu Quốc Tế", en: "2. International Brands" },
+        brands: ["SKF", "NSK", "FAG", "THK", "SEW"],
+      },
+    },
   },
   {
-    id: "infrastructure",
+    id: "cat-05",
+    code: "05",
+    iconName: "Wrench",
+    name: { vi: "Dụng cụ ngũ kim", en: "Hardware & Power Tools" },
+    description: {
+      vi: "Dụng cụ cầm tay và dụng cụ điện chuyên dụng cho bảo trì & lắp ráp nhà máy",
+      en: "Professional hand tools and power tools for industrial maintenance",
+    },
+    subCategories: [
+      { id: "cat-05-sub-1", indexNumber: 1, name: { vi: "1. Cờ lê", en: "1. Wrenches & Spanners" } },
+      { id: "cat-05-sub-2", indexNumber: 2, name: { vi: "2. Đầu khẩu (Tuýp)", en: "2. Socket Sets" } },
+      { id: "cat-05-sub-3", indexNumber: 3, name: { vi: "3. Máy khoan điện", en: "3. Power Drills" } },
+      { id: "cat-05-sub-4", indexNumber: 4, name: { vi: "4. Kìm công nghiệp", en: "4. Industrial Pliers" } },
+    ],
+    brandGroups: {
+      china: {
+        origin: "china",
+        label: { vi: "1. Thương hiệu Trung Quốc", en: "1. China Brands" },
+        brands: ["Dongcheng", "Deli", "WORX"],
+      },
+      international: {
+        origin: "international",
+        label: { vi: "2. Thương hiệu Quốc Tế", en: "2. International Brands" },
+        brands: ["Bosch", "Makita", "Milwaukee", "Stanley"],
+      },
+    },
+  },
+  {
+    id: "cat-06",
+    code: "06",
+    iconName: "Disc",
+    name: { vi: "Dao cụ & Đá mài", en: "Cutting Tools & Abrasives" },
+    description: {
+      vi: "Mũi khoan, dao phay CNC, mảnh tiện và đá mài cơ khí chính xác",
+      en: "CNC drill bits, end mills, carbide inserts, and grinding wheels",
+    },
+    subCategories: [
+      { id: "cat-06-sub-1", indexNumber: 1, name: { vi: "1. Mũi khoan", en: "1. Drill Bits" } },
+      { id: "cat-06-sub-2", indexNumber: 2, name: { vi: "2. Dao phay", en: "2. Milling Cutters & End Mills" } },
+      { id: "cat-06-sub-3", indexNumber: 3, name: { vi: "3. Đá mài", en: "3. Grinding & Abrasive Wheels" } },
+    ],
+    brandGroups: {
+      china: {
+        origin: "china",
+        label: { vi: "1. Thương hiệu Trung Quốc", en: "1. China Brands" },
+        brands: ["ZCC-CT", "Harbin Measuring & Cutting"],
+      },
+      international: {
+        origin: "international",
+        label: { vi: "2. Thương hiệu Quốc Tế", en: "2. International Brands" },
+        brands: ["Sandvik", "Kennametal", "OSG"],
+      },
+    },
+  },
+  {
+    id: "cat-07",
+    code: "07",
+    iconName: "Activity",
+    name: { vi: "Thiết bị đo kiểm", en: "Test & Measurement" },
+    description: {
+      vi: "Thiết bị đo điện, máy hiện sóng và camera nhiệt kiểm tra an toàn thiết bị",
+      en: "Multimeters, oscilloscopes, and thermal imagers for QA/QC & maintenance",
+    },
+    subCategories: [
+      { id: "cat-07-sub-1", indexNumber: 1, name: { vi: "1. Đồng hồ vạn năng", en: "1. Digital Multimeters" } },
+      { id: "cat-07-sub-2", indexNumber: 2, name: { vi: "2. Máy hiện sóng", en: "2. Oscilloscopes" } },
+      { id: "cat-07-sub-3", indexNumber: 3, name: { vi: "3. Camera nhiệt", en: "3. Thermal Imaging Cameras" } },
+    ],
+    brandGroups: {
+      china: {
+        origin: "china",
+        label: { vi: "1. Thương hiệu Trung Quốc", en: "1. China Brands" },
+        brands: ["UNI-T", "VICTOR"],
+      },
+      international: {
+        origin: "international",
+        label: { vi: "2. Thương hiệu Quốc Tế", en: "2. International Brands" },
+        brands: ["Fluke", "Keysight", "Hioki", "Tektronix"],
+      },
+    },
+  },
+  {
+    id: "cat-08",
+    code: "08",
+    iconName: "Layers",
+    name: { vi: "Linh kiện lắp xiết", en: "Fasteners & Fixings" },
+    description: {
+      vi: "Bu lông, ốc vít, đai ốc và đinh tán tiêu chuẩn DIN/ISO/JIS cho công nghiệp",
+      en: "Standard DIN/ISO bolts, screws, nuts, and industrial rivets",
+    },
+    subCategories: [
+      { id: "cat-08-sub-1", indexNumber: 1, name: { vi: "1. Ốc vít & Bu lông", en: "1. Screws & Bolts" } },
+      { id: "cat-08-sub-2", indexNumber: 2, name: { vi: "2. Đai ốc (Ê-cu)", en: "2. Industrial Nuts" } },
+      { id: "cat-08-sub-3", indexNumber: 3, name: { vi: "3. Đinh tán (Rivet)", en: "3. Rivets" } },
+    ],
+    brandGroups: {
+      china: {
+        origin: "china",
+        label: { vi: "1. Thương hiệu Trung Quốc", en: "1. China Brands" },
+        brands: ["Gem-Year", "Tongming"],
+      },
+      international: {
+        origin: "international",
+        label: { vi: "2. Thương hiệu Quốc Tế", en: "2. International Brands" },
+        brands: ["Bossard", "Wurth"],
+      },
+    },
+  },
+  {
+    id: "cat-09",
+    code: "09",
+    iconName: "Droplet",
+    name: { vi: "Vật tư tiêu hao công nghiệp", en: "Industrial Consumables" },
+    description: {
+      vi: "Băng keo kỹ thuật, keo dán công nghiệp, keo khóa ren và mỡ bôi trơn",
+      en: "Industrial tapes, structural adhesives, threadlockers & specialty lubricants",
+    },
+    subCategories: [
+      { id: "cat-09-sub-1", indexNumber: 1, name: { vi: "1. Băng keo công nghiệp", en: "1. Industrial Tapes" } },
+      { id: "cat-09-sub-2", indexNumber: 2, name: { vi: "2. Keo dán công nghiệp", en: "2. Industrial Adhesives" } },
+      { id: "cat-09-sub-3", indexNumber: 3, name: { vi: "3. Dầu mỡ bôi trơn", en: "3. Industrial Lubricants" } },
+    ],
+    brandGroups: {
+      china: {
+        origin: "china",
+        label: { vi: "1. Thương hiệu Trung Quốc", en: "1. China Brands" },
+        brands: ["Huitian", "Kangda"],
+      },
+      international: {
+        origin: "international",
+        label: { vi: "2. Thương hiệu Quốc Tế", en: "2. International Brands" },
+        brands: ["3M", "Henkel", "Loctite", "MOLYKOTE"],
+      },
+    },
+  },
+  {
+    id: "cat-10",
+    code: "10",
     iconName: "ShieldCheck",
-    name: { vi: "Hạ tầng Data Center", en: "DC Infrastructure" },
+    name: { vi: "Bảo hộ lao động & An toàn", en: "PPE & Safety Equipment" },
     description: {
-      vi: "Hệ thống làm mát chính xác, lưu điện UPS công nghiệp và tủ Rack tiêu chuẩn phòng máy",
-      en: "Precision cooling, online UPS power systems & standard server racks",
+      vi: "Trang thiết bị bảo hộ cá nhân, mũ, giày và găng tay bảo hộ chuẩn nhà máy",
+      en: "Personal protective equipment, safety helmets, footwear, and protective gloves",
     },
     subCategories: [
-      { id: "precision-cooling", code: "PAC", name: { vi: "Điều hòa chính xác", en: "Precision Cooling" } },
-      { id: "ups-power", code: "UPS", name: { vi: "Bộ lưu điện UPS", en: "UPS Power Supply" } },
-      { id: "server-racks", code: "RCK", name: { vi: "Tủ Rack / Tủ mạng", en: "Server Racks & Cabinets" } },
+      { id: "cat-10-sub-1", indexNumber: 1, name: { vi: "1. Mũ bảo hộ", en: "1. Safety Helmets" } },
+      { id: "cat-10-sub-2", indexNumber: 2, name: { vi: "2. Giày bảo hộ", en: "2. Safety Shoes" } },
+      { id: "cat-10-sub-3", indexNumber: 3, name: { vi: "3. Găng tay bảo hộ", en: "3. Protective Gloves" } },
     ],
+    brandGroups: {
+      china: {
+        origin: "china",
+        label: { vi: "1. Thương hiệu Trung Quốc", en: "1. China Brands" },
+        brands: ["Xingyu", "Delta Plus"],
+      },
+      international: {
+        origin: "international",
+        label: { vi: "2. Thương hiệu Quốc Tế", en: "2. International Brands" },
+        brands: ["Honeywell", "3M", "MSA", "Ansell"],
+      },
+    },
+  },
+  {
+    id: "cat-11",
+    code: "11",
+    iconName: "FlaskConical",
+    name: { vi: "Hóa chất công nghiệp", en: "Industrial Chemicals" },
+    description: {
+      vi: "Hóa chất tẩy rửa mạch/cơ khí, chất chống gỉ sét và cồn công nghiệp",
+      en: "Industrial cleaners, degreasers, rust preventives & technical alcohol",
+    },
+    subCategories: [
+      { id: "cat-11-sub-1", indexNumber: 1, name: { vi: "1. Chất tẩy rửa", en: "1. Industrial Cleaners" } },
+      { id: "cat-11-sub-2", indexNumber: 2, name: { vi: "2. Chất chống gỉ", en: "2. Anti-Rust Agents" } },
+      { id: "cat-11-sub-3", indexNumber: 3, name: { vi: "3. Cồn công nghiệp", en: "3. Industrial Alcohol" } },
+    ],
+    brandGroups: {
+      china: {
+        origin: "china",
+        label: { vi: "1. Thương hiệu Trung Quốc", en: "1. China Brands" },
+        brands: ["Bluestar", "Huitian"],
+      },
+      international: {
+        origin: "international",
+        label: { vi: "2. Thương hiệu Quốc Tế", en: "2. International Brands" },
+        brands: ["WD-40", "CRC", "Dow"],
+      },
+    },
+  },
+  {
+    id: "cat-12",
+    code: "12",
+    iconName: "Package",
+    name: { vi: "Đóng gói & Logistics", en: "Packaging & Logistics" },
+    description: {
+      vi: "Vật tư đóng gói xuất khẩu, băng keo đóng thùng, pallet và màng PE quấn hàng",
+      en: "Packaging tapes, pallets, stretch film, and strapping solutions",
+    },
+    subCategories: [
+      { id: "cat-12-sub-1", indexNumber: 1, name: { vi: "1. Băng keo đóng gói", en: "1. Packaging Tapes" } },
+      { id: "cat-12-sub-2", indexNumber: 2, name: { vi: "2. Pallet kho vận", en: "2. Industrial Pallets" } },
+      { id: "cat-12-sub-3", indexNumber: 3, name: { vi: "3. Màng PE quấn hàng", en: "3. Stretch Film" } },
+    ],
+    brandGroups: {
+      china: {
+        origin: "china",
+        label: { vi: "1. Thương hiệu Trung Quốc", en: "1. China Brands" },
+        brands: ["Yongguan", "Shuangxing"],
+      },
+      international: {
+        origin: "international",
+        label: { vi: "2. Thương hiệu Quốc Tế", en: "2. International Brands" },
+        brands: ["Signode"],
+      },
+    },
+  },
+  {
+    id: "cat-13",
+    code: "13",
+    iconName: "Truck",
+    name: { vi: "Kho bãi & Bốc xếp", en: "Warehousing & Handling" },
+    description: {
+      vi: "Xe nâng hàng, hệ thống kệ chứa hàng tải nặng và xe đẩy tay nhà xưởng",
+      en: "Forklifts, warehouse racking systems, and industrial hand trolleys",
+    },
+    subCategories: [
+      { id: "cat-13-sub-1", indexNumber: 1, name: { vi: "1. Xe nâng", en: "1. Forklifts & Stackers" } },
+      { id: "cat-13-sub-2", indexNumber: 2, name: { vi: "2. Kệ kho hàng", en: "2. Warehouse Racking" } },
+      { id: "cat-13-sub-3", indexNumber: 3, name: { vi: "3. Xe đẩy tay", en: "3. Hand Trucks & Trolleys" } },
+    ],
+    brandGroups: {
+      china: {
+        origin: "china",
+        label: { vi: "1. Thương hiệu Trung Quốc", en: "1. China Brands" },
+        brands: ["Noblelift", "Hangcha", "Heli"],
+      },
+      international: {
+        origin: "international",
+        label: { vi: "2. Thương hiệu Quốc Tế", en: "2. International Brands" },
+        brands: ["Toyota", "Jungheinrich", "Crown"],
+      },
+    },
+  },
+  {
+    id: "cat-14",
+    code: "14",
+    iconName: "Cable",
+    name: { vi: "Dây và Cáp điện", en: "Wires & Cables" },
+    description: {
+      vi: "Cáp nguồn công nghiệp, cáp điều khiển chống nhiễu và cáp xích chịu uốn cao",
+      en: "Power cables, shielded control cables, and flexible drag chain cables",
+    },
+    subCategories: [
+      { id: "cat-14-sub-1", indexNumber: 1, name: { vi: "1. Cáp điện công nghiệp", en: "1. Industrial Power Cables" } },
+      { id: "cat-14-sub-2", indexNumber: 2, name: { vi: "2. Cáp xích (Drag Chain)", en: "2. Drag Chain Cables" } },
+    ],
+    brandGroups: {
+      china: {
+        origin: "china",
+        label: { vi: "1. Thương hiệu Trung Quốc", en: "1. China Brands" },
+        brands: ["Far East", "Shangshang", "Baosheng"],
+      },
+      international: {
+        origin: "international",
+        label: { vi: "2. Thương hiệu Quốc Tế", en: "2. International Brands" },
+        brands: ["Prysmian", "LAPP", "HELUKABEL"],
+      },
+    },
+  },
+  {
+    id: "cat-15",
+    code: "15",
+    iconName: "Lightbulb",
+    name: { vi: "Chiếu sáng công nghiệp", en: "Industrial Lighting" },
+    description: {
+      vi: "Đèn LED nhà xưởng công suất cao và đèn chống cháy nổ tiêu chuẩn an toàn",
+      en: "High-bay LED industrial lights and explosion-proof lighting fixtures",
+    },
+    subCategories: [
+      { id: "cat-15-sub-1", indexNumber: 1, name: { vi: "1. Đèn LED nhà xưởng", en: "1. LED High-Bay Lights" } },
+      { id: "cat-15-sub-2", indexNumber: 2, name: { vi: "2. Đèn chống cháy nổ", en: "2. Explosion-Proof Lights" } },
+    ],
+    brandGroups: {
+      china: {
+        origin: "china",
+        label: { vi: "1. Thương hiệu Trung Quốc", en: "1. China Brands" },
+        brands: ["FSL", "NVC", "Opple"],
+      },
+      international: {
+        origin: "international",
+        label: { vi: "2. Thương hiệu Quốc Tế", en: "2. International Brands" },
+        brands: ["Philips", "Osram"],
+      },
+    },
+  },
+  {
+    id: "cat-16",
+    code: "16",
+    iconName: "Wind",
+    name: { vi: "Hệ thống HVAC", en: "HVAC & Ventilation" },
+    description: {
+      vi: "Quạt công nghiệp, điều hòa trung tâm và bộ lọc khí phòng sạch nhà máy",
+      en: "Industrial ventilation fans, air conditioning systems, and air filters",
+    },
+    subCategories: [
+      { id: "cat-16-sub-1", indexNumber: 1, name: { vi: "1. Quạt gió công nghiệp", en: "1. Industrial Fans" } },
+      { id: "cat-16-sub-2", indexNumber: 2, name: { vi: "2. Điều hòa công nghiệp", en: "2. Industrial Air Conditioners" } },
+      { id: "cat-16-sub-3", indexNumber: 3, name: { vi: "3. Bộ lọc khí (Filter)", en: "3. Air Filters" } },
+    ],
+    brandGroups: {
+      china: {
+        origin: "china",
+        label: { vi: "1. Thương hiệu Trung Quốc", en: "1. China Brands" },
+        brands: ["Gree", "Midea"],
+      },
+      international: {
+        origin: "international",
+        label: { vi: "2. Thương hiệu Quốc Tế", en: "2. International Brands" },
+        brands: ["Daikin", "Carrier"],
+      },
+    },
+  },
+  {
+    id: "cat-17",
+    code: "17",
+    iconName: "Droplets",
+    name: { vi: "Bơm, Van & Ống", en: "Pumps, Valves & Piping" },
+    description: {
+      vi: "Máy bơm công nghiệp, van điều khiển và hệ thống ống nhựa PVC/UPVC",
+      en: "Industrial water pumps, control valves, and PVC piping systems",
+    },
+    subCategories: [
+      { id: "cat-17-sub-1", indexNumber: 1, name: { vi: "1. Máy bơm nước", en: "1. Industrial Water Pumps" } },
+      { id: "cat-17-sub-2", indexNumber: 2, name: { vi: "2. Van công nghiệp", en: "2. Industrial Valves" } },
+      { id: "cat-17-sub-3", indexNumber: 3, name: { vi: "3. Ống nhựa PVC", en: "3. PVC Pipes & Fittings" } },
+    ],
+    brandGroups: {
+      china: {
+        origin: "china",
+        label: { vi: "1. Thương hiệu Trung Quốc", en: "1. China Brands" },
+        brands: ["CNP", "LEO"],
+      },
+      international: {
+        origin: "international",
+        label: { vi: "2. Thương hiệu Quốc Tế", en: "2. International Brands" },
+        brands: ["Grundfos", "KSB"],
+      },
+    },
+  },
+  {
+    id: "cat-18",
+    code: "18",
+    iconName: "Building2",
+    name: { vi: "Văn phòng & Hậu cần", en: "Office & Facility Supplies" },
+    description: {
+      vi: "Vật tư vệ sinh nhà xưởng, khăn lau phòng sạch và văn phòng phẩm công nghiệp",
+      en: "Industrial cleaning supplies, wipers, and factory office stationery",
+    },
+    subCategories: [
+      { id: "cat-18-sub-1", indexNumber: 1, name: { vi: "1. Đồ dùng vệ sinh", en: "1. Cleaning Supplies" } },
+      { id: "cat-18-sub-2", indexNumber: 2, name: { vi: "2. Văn phòng phẩm", en: "2. Office Stationery" } },
+    ],
+    brandGroups: {
+      china: {
+        origin: "china",
+        label: { vi: "1. Thương hiệu Trung Quốc", en: "1. China Brands" },
+        brands: ["Deli", "M&G"],
+      },
+      international: {
+        origin: "international",
+        label: { vi: "2. Thương hiệu Quốc Tế", en: "2. International Brands" },
+        brands: ["Kimberly-Clark"],
+      },
+    },
   },
 ];
 
-export const MOCK_PRODUCTS: ProductItem[] = [
-  {
-    id: "srv-rack-r760",
-    partNumber: "VZA-R760-2U",
-    brand: "Dell PowerEdge / Inspur",
-    categoryId: "servers",
-    subCategoryId: "rack-server",
-    name: {
-      vi: "Máy chủ Rack 2U Dual Intel Xeon Scalable Gen 4/5",
-      en: "2U Dual-Socket Rack Server (Intel Xeon Gen 4/5)",
-    },
-    subCategoryLabel: { vi: "Máy chủ lắp Rack", en: "Rack Server" },
-    specs: [
-      "2x Intel Xeon Gold 6430 (32C/64T)",
-      "128GB DDR5-4800 ECC RDIMM (Up to 8TB)",
-      "12x 3.5 inch or 24x 2.5 inch NVMe/SAS Hot-Swap",
-      "RAID PERC H755 8GB NV + Redundant 1100W PSU",
-    ],
-    highlight: {
-      vi: "Tối ưu cho Ảo hóa VMware, ERP, Cơ sở dữ liệu lớn",
-      en: "Ideal for VMware Virtualization, ERP & Core Databases",
-    },
-    priceLabel: { vi: "Báo giá theo cấu hình (CTO)", en: "Custom CTO Quote" },
-    stockStatus: { vi: "Sẵn hàng kho HN/HCM", en: "In Stock" },
-    badge: "BEST SELLER",
-  },
-  {
-    id: "srv-gpu-ai800",
-    partNumber: "VZA-GPU-4U8X",
-    brand: "Inspur / Supermicro",
-    categoryId: "servers",
-    subCategoryId: "gpu-server",
-    name: {
-      vi: "Máy chủ AI GPU 4U Hỗ trợ 8x NVIDIA H100 / L40S / RTX 4090",
-      en: "4U 8x GPU AI Training & LLM Inference Server",
-    },
-    subCategoryLabel: { vi: "Máy chủ GPU / AI", en: "GPU Server" },
-    specs: [
-      "Dual AMD EPYC 9654 / Intel Xeon Platinum",
-      "Support 8x Double-Width PCIe 5.0 x16 GPUs",
-      "512GB DDR5 ECC + 8x 3.84TB NVMe U.3 SSD",
-      "4x 3000W Titanium Redundant Power Supply",
-    ],
-    highlight: {
-      vi: "Huấn luyện LLM, Deep Learning, Thị giác máy tính",
-      en: "Built for LLM Training, Deep Learning & HPC",
-    },
-    priceLabel: { vi: "Liên hệ Dự án AI", en: "Project RFQ" },
-    stockStatus: { vi: "Đặt hàng 7-10 ngày", en: "Lead time 7-10 days" },
-    badge: "AI FLAGSHIP",
-  },
-  {
-    id: "srv-tower-t550",
-    partNumber: "VZA-T550-TW",
-    brand: "Dell PowerEdge / Lenovo",
-    categoryId: "servers",
-    subCategoryId: "tower-server",
-    name: {
-      vi: "Máy chủ dạng tháp Tower 5U Dual Socket Vận hành êm ái",
-      en: "5U Dual-Socket Quiet Enterprise Tower Server",
-    },
-    subCategoryLabel: { vi: "Máy chủ dạng tháp", en: "Tower Server" },
-    specs: [
-      "Intel Xeon Silver 4410Y (12C/24T, 2.0GHz)",
-      "64GB DDR5 ECC RDIMM + 8x 3.5 inch SAS/SATA Bays",
-      "Độ ồn thấp đặt trực tiếp tại văn phòng SME/Chi nhánh",
-      "Dual 800W Hot-Plug Power Supply",
-    ],
-    highlight: {
-      vi: "Phù hợp văn phòng vừa & nhỏ chưa có phòng Server riêng",
-      en: "Low-noise design for branch offices & SMEs",
-    },
-    priceLabel: { vi: "Báo giá giải pháp CTO", en: "CTO Solution Quote" },
-    stockStatus: { vi: "Sẵn hàng", en: "In Stock" },
-  },
-  {
-    id: "srv-modular-m9000",
-    partNumber: "VZA-MOD-4U4N",
-    brand: "HPE / H3C / Inspur",
-    categoryId: "servers",
-    subCategoryId: "modular-server",
-    name: {
-      vi: "Máy chủ Mô-đun đa Node (2U 4-Node / Blade Chassis)",
-      en: "2U 4-Node High-Density Modular Server System",
-    },
-    subCategoryLabel: { vi: "Máy chủ Mô-đun", en: "Modular Server" },
-    specs: [
-      "4 Independent Compute Nodes in 2U Chassis",
-      "Up to 8x Xeon Scalable CPUs total per 2U",
-      "Shared High-Efficiency Cooling & 2200W Platinum PSU",
-      "Ideal for Hyper-Converged Infrastructure (HCI / vSAN)",
-    ],
-    highlight: {
-      vi: "Mật độ tính toán gấp 4 lần, tối ưu diện tích tủ Rack",
-      en: "4x compute density for HCI & Cloud Data Centers",
-    },
-    priceLabel: { vi: "Báo giá dự án", en: "Request Quote" },
-    stockStatus: { vi: "Hàng dự án", en: "CTO Available" },
-  },
-  {
-    id: "srv-edge-e300",
-    partNumber: "VZA-EDGE-1U",
-    brand: "Advantech / Dell / Inspur",
-    categoryId: "servers",
-    subCategoryId: "edge-server",
-    name: {
-      vi: "Máy chủ Biên (Edge Server) Chịu nhiệt & Chống bụi nhà máy",
-      en: "Rugged Short-Depth Industrial Edge AI Server",
-    },
-    subCategoryLabel: { vi: "Máy chủ biên (Edge)", en: "Edge Server" },
-    specs: [
-      "Short-depth 400mm chassis for Factory & Telecom Cabinets",
-      "Operating Temp: -5°C to 55°C | Dust-proof Filter",
-      "Support 2x NVIDIA L4 Tensor Core GPU for Factory AI Vision",
-      "6x GbE + 2x 10GbE SFP+ Industrial Ports",
-    ],
-    highlight: {
-      vi: "Lắp đặt trực tiếp tại xưởng sản xuất SMT, trạm 5G, IoT",
-      en: "Designed for Smart Factory AOI, 5G & IIoT Edge",
-    },
-    priceLabel: { vi: "Báo giá nhà máy / SI", en: "Factory / SI Quote" },
-    stockStatus: { vi: "Sẵn hàng", en: "In Stock" },
-  },
-  {
-    id: "ws-tower-t7960",
-    partNumber: "VZA-WS-T7960",
-    brand: "Dell Precision / HP Z-Series",
-    categoryId: "workstations",
-    subCategoryId: "tower-ws",
-    name: {
-      vi: "Máy trạm Tower Xeon W9 + Dual NVIDIA RTX 6000 Ada",
-      en: "Flagship Tower Workstation (Xeon W9 + Dual RTX 6000 Ada)",
-    },
-    subCategoryLabel: { vi: "Máy trạm dạng tháp", en: "Tower Workstation" },
-    specs: [
-      "Intel Xeon w9-3495X (56 Cores, up to 4.8GHz)",
-      "128GB DDR5 ECC + 2TB PCIe Gen4 NVMe M.2 SSD",
-      "NVIDIA RTX 4000 / 5000 / 6000 Ada Generation",
-      "ISV Certified: SolidWorks, AutoCAD, Revit, Maya, ANSYS",
-    ],
-    highlight: {
-      vi: "Chứng chỉ ISV cho Kỹ sư Cơ khí, Khuôn mẫu, Kiến trúc & AI",
-      en: "ISV certified for Mold CAD/CAM, CAE Simulation & 3D Render",
-    },
-    priceLabel: { vi: "Báo giá theo cấu hình GPU", en: "GPU Config Quote" },
-    stockStatus: { vi: "Sẵn hàng", en: "In Stock" },
-    badge: "ISV CERTIFIED",
-  },
-  {
-    id: "ws-mobile-m7680",
-    partNumber: "VZA-MWS-16P",
-    brand: "Dell Precision / ThinkPad P-Series",
-    categoryId: "workstations",
-    subCategoryId: "mobile-ws",
-    name: {
-      vi: "Máy trạm Di động 16 inch 4K OLED Core i9 HX + RTX 3500 Ada",
-      en: "16 inch 4K OLED Mobile Workstation (Core i9 HX + RTX Ada)",
-    },
-    subCategoryLabel: { vi: "Máy trạm di động", en: "Mobile Workstation" },
-    specs: [
-      "Intel Core i9-14900HX vPro (24 Cores)",
-      "64GB DDR5-5600MHz + 2TB NVMe Gen4 RAID 0/1",
-      "NVIDIA RTX 3500 Ada 12GB GDDR6 ECC",
-      "MIL-STD-810H Military Grade Durability",
-    ],
-    highlight: {
-      vi: "Trạm làm việc di động cho Kỹ sư công trường & Thiết kế R&D",
-      en: "Desktop-class CAD/3D power for mobile R&D engineers",
-    },
-    priceLabel: { vi: "Báo giá doanh nghiệp", en: "Corporate Quote" },
-    stockStatus: { vi: "Sẵn hàng", en: "In Stock" },
-  },
-  {
-    id: "ws-rack-r7960",
-    partNumber: "VZA-RWS-2U",
-    brand: "Dell Precision / HP ZCentral",
-    categoryId: "workstations",
-    subCategoryId: "rack-ws",
-    name: {
-      vi: "Máy trạm lắp Rack 2U Truy cập từ xa bảo mật dữ liệu R&D",
-      en: "2U Rack Workstation for Centralized Secure R&D",
-    },
-    subCategoryLabel: { vi: "Máy trạm lắp Rack", en: "Rack Workstation" },
-    specs: [
-      "1:1 Remote Workstation access via Teradici PCoIP / Anyware",
-      "Centralized in Data Center Rack for CAD IP Security",
-      "Support up to 2x High-End NVIDIA RTX Professional GPUs",
-      "Dual Redundant Power + iDRAC9 Enterprise Remote Mgmt",
-    ],
-    highlight: {
-      vi: "Bảo mật tuyệt đối bản vẽ thiết kế trong phòng Server",
-      en: "Keep sensitive CAD IP locked safely in the server room",
-    },
-    priceLabel: { vi: "Báo giá giải pháp R&D", en: "R&D Solution Quote" },
-    stockStatus: { vi: "Hàng đặt CTO", en: "CTO Available" },
-  },
-  {
-    id: "net-sw-48p10g",
-    partNumber: "VZA-SW-S5560X",
-    brand: "Cisco / H3C / Ruijie",
-    categoryId: "networking",
-    subCategoryId: "switches",
-    name: {
-      vi: "Switch Layer 3 48-Port Gigabit PoE+ & 4x 10G SFP+ Uplink",
-      en: "Layer 3 48-Port GbE PoE+ Switch with 4x 10G SFP+ Uplinks",
-    },
-    subCategoryLabel: { vi: "Bộ chuyển mạch Switch", en: "Enterprise Switches" },
-    specs: [
-      "48x 10/100/1000Base-T PoE+ (740W Budget) + 4x 10G SFP+",
-      "Switching Capacity: 176 Gbps | Forwarding: 130.95 Mpps",
-      "Support VLAN, OSPF, BGP, VRRP, IRF Stacking",
-      "Dual Modular Power Supply Support for Core/Distribution",
-    ],
-    highlight: {
-      vi: "Chuyển mạch tốc độ cao cho Tòa nhà, Nhà máy & Phòng Server",
-      en: "High-resiliency switching for Campus, Factory & Data Center",
-    },
-    priceLabel: { vi: "Báo giá đại lý / SI", en: "SI / Dealer Quote" },
-    stockStatus: { vi: "Sẵn hàng SLL", en: "In Stock" },
-    badge: "ENTERPRISE",
-  },
-  {
-    id: "net-nbm-ac1000",
-    partNumber: "VZA-AC-2000G",
-    brand: "Sangfor / Ruijie / H3C",
-    categoryId: "networking",
-    subCategoryId: "behavior-mgmt",
-    name: {
-      vi: "Thiết bị Quản lý Hành vi Mạng, Kiểm soát Băng thông & Tường lửa",
-      en: "Enterprise Internet Access Audit & Bandwidth Management Gateway",
-    },
-    subCategoryLabel: {
-      vi: "Quản lý hành vi mạng",
-      en: "Internet Access Audit",
-    },
-    specs: [
-      "Quản lý 500 - 2.000 User đồng thời | 8x GbE + 2x 10G SFP+",
-      "Nhận diện >3.000 ứng dụng, ưu tiên băng thông ERP/Zoom/Teams",
-      "Chặn tải file trái phép, lọc web, nhật ký truy cập chuẩn an ninh",
-      "Tích hợp VPN IPSec/SSL kết nối chi nhánh & nhà máy",
-    ],
-    highlight: {
-      vi: "Tối ưu đường truyền doanh nghiệp & Chống rò rỉ dữ liệu nội bộ",
-      en: "Application QoS, bandwidth control & enterprise data audit",
-    },
-    priceLabel: { vi: "Báo giá thiết bị an ninh mạng", en: "Security Gateway Quote" },
-    stockStatus: { vi: "Sẵn hàng", en: "In Stock" },
-  },
-  {
-    id: "net-rt-msr3620",
-    partNumber: "VZA-RT-G4300",
-    brand: "Cisco / Huawei / H3C",
-    categoryId: "networking",
-    subCategoryId: "routers",
-    name: {
-      vi: "Router Doanh nghiệp Multi-WAN Cân bằng tải & SD-WAN",
-      en: "Enterprise Multi-WAN Core Router with SD-WAN & VPN",
-    },
-    subCategoryLabel: { vi: "Bộ định tuyến Router", en: "Enterprise Routers" },
-    specs: [
-      "Throughput NAT lên tới 5 Gbps | Hỗ trợ gộp nhiều đường truyền",
-      "4x WAN/LAN SFP+ 10G + 8x Gigabit Ethernet RJ45",
-      "Hardware Encryption cho 1.000 hầm IPSec VPN",
-      "Chuyển mạch dự phòng Failover tự động < 1 giây",
-    ],
-    highlight: {
-      vi: "Đảm bảo mạng doanh nghiệp 100% không gián đoạn",
-      en: "Zero-downtime multi-ISP load balancing & branch VPN",
-    },
-    priceLabel: { vi: "Báo giá hệ thống định tuyến", en: "Router System Quote" },
-    stockStatus: { vi: "Sẵn hàng", en: "In Stock" },
-  },
-  {
-    id: "cmp-mem-ddr5-64g",
-    partNumber: "VZA-RAM-64GD5",
-    brand: "Samsung / SK Hynix / Micron",
-    categoryId: "components",
-    subCategoryId: "server-memory",
-    name: {
-      vi: "RAM Server 64GB DDR5-4800/5600MHz ECC RDIMM Chính hãng",
-      en: "64GB DDR5-4800/5600MHz ECC RDIMM Server Memory Module",
-    },
-    subCategoryLabel: { vi: "Bộ nhớ RAM Server", en: "Server Memory" },
-    specs: [
-      "Dung lượng: 64GB (2Rx4 PC5-4800B-R / PC5-5600B-R)",
-      "Công nghệ tự sửa lỗi On-Die + Side-Band ECC chuẩn Server",
-      "Tương thích 100%: Dell PowerEdge, HPE, Lenovo, Inspur, Supermicro",
-      "Cũng có sẵn bản DDR4 32GB/64GB 3200AA ECC RDIMM",
-    ],
-    highlight: {
-      vi: "Bảo hành 36 tháng 1 đổi 1 — Sẵn kho số lượng lớn nâng cấp Server",
-      en: "OEM Server grade, 100% compatibility, 3-Year Replacement Warranty",
-    },
-    priceLabel: { vi: "Báo giá theo số lượng BOM", en: "BOM Volume Quote" },
-    stockStatus: { vi: "Sẵn kho >200 thanh", en: "200+ Units In Stock" },
-    badge: "HOT DEAL",
-  },
-  {
-    id: "cmp-sto-nvme-384t",
-    partNumber: "VZA-SSD-PM9A3-3T8",
-    brand: "Samsung / Intel D7 / Seagate Exos",
-    categoryId: "components",
-    subCategoryId: "server-storage",
-    name: {
-      vi: "Ổ cứng SSD Enterprise 3.84TB NVMe U.2 / SAS 12Gb/s & HDD 16TB",
-      en: "3.84TB Enterprise NVMe U.2 SSD & 16TB SAS 12Gb/s HDD",
-    },
-    subCategoryLabel: {
-      vi: "Thiết bị lưu trữ (SSD/HDD)",
-      en: "Enterprise Storage",
-    },
-    specs: [
-      "Read: 6,900 MB/s | Write: 4,100 MB/s | 1,000K IOPS",
-      "Power Loss Protection (PLP) chống mất dữ liệu khi sập nguồn",
-      "Độ bền DWPD chuẩn Data Center vận hành liên tục 24/7/365",
-      "Kèm khay Caddy tray 2.5 inch / 3.5 inch đúng chuẩn dòng máy chủ",
-    ],
-    highlight: {
-      vi: "Có sẵn đầy đủ chuẩn SATA Enterprise, SAS 12G, NVMe U.2/U.3",
-      en: "Includes Power Loss Protection & matching server hot-swap caddy",
-    },
-    priceLabel: { vi: "Báo giá số lượng lớn", en: "Volume RFQ Quote" },
-    stockStatus: { vi: "Sẵn hàng kèm Caddy", en: "In Stock w/ Caddy" },
-  },
-  {
-    id: "inf-pac-25kw",
-    partNumber: "VZA-PAC-25KW",
-    brand: "Vertiv Liebert / Schneider / Envicool",
-    categoryId: "infrastructure",
-    subCategoryId: "precision-cooling",
-    name: {
-      vi: "Điều hòa Chính xác Phòng Server (Kiểm soát Nhiệt độ ±0.5°C & Độ ẩm ±2%)",
-      en: "Data Center Precision Air Conditioning (Constant Temp & Humidity)",
-    },
-    subCategoryLabel: {
-      vi: "Điều hòa chính xác",
-      en: "Precision Cooling",
-    },
-    specs: [
-      "Dải công suất lạnh: 12.5kW / 25kW / 45kW / 60kW / 100kW",
-      "Kiểm soát đồng thời Nhiệt độ (22±0.5°C) & Độ ẩm (50±2%RH)",
-      "Thiết kế chạy liên tục 365 ngày/năm, kết nối BMS RS485/SNMP",
-      "Tùy chọn Thổi sàn nâng Downflow, Thổi trên Upflow hoặc In-Row",
-    ],
-    highlight: {
-      vi: "Khảo sát, thiết kế & lắp đặt trọn gói cho Phòng máy chủ / Data Center",
-      en: "24/7/365 operation preventing condensation & ESD in server rooms",
-    },
-    priceLabel: { vi: "Khảo sát & Báo giá dự án", en: "Site Survey & Quote" },
-    stockStatus: { vi: "Hỗ trợ kỹ thuật toàn quốc", en: "Turnkey Installation" },
-    badge: "DATA CENTER",
-  },
-  {
-    id: "inf-ups-20kva",
-    partNumber: "VZA-UPS-ON20K",
-    brand: "APC Schneider / Santak / Vertiv",
-    categoryId: "infrastructure",
-    subCategoryId: "ups-power",
-    name: {
-      vi: "Bộ lưu điện UPS Online Chuyển đổi kép (3kVA / 10kVA / 20kVA - 200kVA)",
-      en: "Online Double-Conversion UPS System (Rackmount & Modular)",
-    },
-    subCategoryLabel: { vi: "Bộ lưu điện UPS", en: "UPS Power Supply" },
-    specs: [
-      "Online Double-Conversion: 0 ms transfer time",
-      "Output Power Factor PF = 1.0 | 100% Pure Sine Wave",
-      "Rackmount (2U/3U) or 3-Phase Industrial Tower with Battery Cabinet",
-      "SNMP Network Card included for remote power monitoring",
-    ],
-    highlight: {
-      vi: "Bảo vệ an toàn tuyệt đối cho cụm Server, Lưu trữ & Thiết bị sản xuất",
-      en: "0ms transfer time protecting critical servers & storage arrays",
-    },
-    priceLabel: { vi: "Báo giá theo công suất kVA", en: "kVA Power Quote" },
-    stockStatus: { vi: "Sẵn hàng đủ dải kVA", en: "All kVA In Stock" },
-  },
-  {
-    id: "inf-rack-42u1000",
-    partNumber: "VZA-RACK-42U10",
-    brand: "VZA Precision / APC NetShelter",
-    categoryId: "infrastructure",
-    subCategoryId: "server-racks",
-    name: {
-      vi: "Tủ Rack Server Tiêu chuẩn 19-inch (20U / 27U / 36U / 42U Sâu D1000/D1200)",
-      en: "42U Standard 19-Inch Server Rack Cabinet (W600/800 x D1000/1200mm)",
-    },
-    subCategoryLabel: { vi: "Tủ Rack / Tủ mạng", en: "Server Racks" },
-    specs: [
-      "Thép cán nguội SPCC dày 1.5mm - 2.0mm, sơn tĩnh điện chống gỉ",
-      "Tải trọng tĩnh lên tới 1.200 kg - 1.500 kg (Chịu tải cụm Server nặng)",
-      "Cửa lưới tổ ong thông thoáng 80% khí lạnh + Khay trượt, Quạt, PDU",
-      "Đầy đủ kích thước: 20U, 27U, 36U, 42U, 47U (Sâu 800 / 1000 / 1100 / 1200mm)",
-    ],
-    highlight: {
-      vi: "Gia công chuẩn xác, đồng bộ thanh nguồn PDU chống quá tải & quản lý cáp",
-      en: "1500kg static load with perforated doors, cable management & rack PDU",
-    },
-    priceLabel: { vi: "Báo giá dự án phòng máy", en: "Data Center Room Quote" },
-    stockStatus: { vi: "Sẵn kho giao ngay", en: "Ready to Ship" },
-  },
-];
+// Tự động khởi tạo danh mục sản phẩm đầy đủ cho toàn bộ 18 nhóm ngành x Danh mục Cấp 2 x Thương hiệu Cấp 3 & 4
+// Đảm bảo không để giá sản phẩm (chỉ hiển thị trạng thái B2B RFQ) và hỗ trợ đầy đủ Tiếng Việt / Tiếng Anh
+export const MOCK_PRODUCTS: ProductItem[] = CATEGORIES.flatMap((cat) =>
+  cat.subCategories.flatMap((sub) => {
+    const cleanSubVi = sub.name.vi.replace(/^\d+\.\s*/, "");
+    const cleanSubEn = sub.name.en.replace(/^\d+\.\s*/, "");
+
+    const chinaItems: ProductItem[] = cat.brandGroups.china.brands.map(
+      (brand, idx) => ({
+        id: `${sub.id}-cn-${idx}`,
+        partNumber: `VZA-${cat.code}${sub.indexNumber}-CN${idx + 1}`,
+        categoryId: cat.id,
+        subCategoryId: sub.id,
+        subCategoryLabel: sub.name,
+        brandOrigin: "china",
+        brandOriginLabel: {
+          vi: "1. Thương hiệu Trung Quốc",
+          en: "1. China Brand",
+        },
+        brand,
+        badge: "OEM / Factory Direct",
+        name: {
+          vi: `${cleanSubVi} Chính Hãng ${brand}`,
+          en: `${brand} Industrial${cleanSubEn}`,
+        },
+        highlight: {
+          vi: `Phân phối chính hãng ${brand} • Nhập khẩu trực tiếp • Đầy đủ chứng từ CO/CQ & Hóa đơn VAT`,
+          en: `Authorized ${brand} Industrial Supply • Direct Factory Import • Full CO/CQ & VAT`,
+        },
+        specs: [
+          `Category: ${cat.name.en} (${cat.name.vi})`,
+          `Product Line: ${cleanSubEn} /${cleanSubVi}`,
+          `Brand Origin: China Tier-1 Brand (${brand})`,
+          `Standard: Industrial B2B Grade / ISO 9001`,
+        ],
+        stockStatus: {
+          vi: "Sẵn kho / Đặt hàng theo BOM",
+          en: "In Stock / BOM Order",
+        },
+        priceLabel: {
+          vi: "Liên hệ báo giá B2B",
+          en: "Contact for B2B Quote",
+        },
+      })
+    );
+
+    const intlItems: ProductItem[] = cat.brandGroups.international.brands.map(
+      (brand, idx) => ({
+        id: `${sub.id}-intl-${idx}`,
+        partNumber: `VZA-${cat.code}${sub.indexNumber}-GL${idx + 1}`,
+        categoryId: cat.id,
+        subCategoryId: sub.id,
+        subCategoryLabel: sub.name,
+        brandOrigin: "international",
+        brandOriginLabel: {
+          vi: "2. Thương hiệu Quốc Tế",
+          en: "2. International Brand",
+        },
+        brand,
+        badge: "Global Brand",
+        name: {
+          vi: `${cleanSubVi} Chính Hãng ${brand}`,
+          en: `${brand} Enterprise${cleanSubEn}`,
+        },
+        highlight: {
+          vi: `Thương hiệu Quốc Tế ${brand} • Tiêu chuẩn G7/Châu Âu/Nhật Bản • Bảo hành chính hãng`,
+          en: `Global Brand ${brand} • International Industrial Standard • Official Warranty`,
+        },
+        specs: [
+          `Category: ${cat.name.en} (${cat.name.vi})`,
+          `Product Line: ${cleanSubEn} /${cleanSubVi}`,
+          `Brand Origin: International Brand (${brand})`,
+          `Standard: Global IEC / DIN / JIS Certified`,
+        ],
+        stockStatus: {
+          vi: "Cung ứng theo dự án",
+          en: "Project & MRO Supply",
+        },
+        priceLabel: {
+          vi: "Liên hệ báo giá B2B",
+          en: "Contact for B2B Quote",
+        },
+      })
+    );
+
+    return [...chinaItems, ...intlItems];
+  })
+);
