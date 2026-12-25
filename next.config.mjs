@@ -1,10 +1,24 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  eslint: {
-    ignoreDuringBuilds: true,
+  webpack: (config, { isServer }) => {
+    if (!isServer) {
+      config.resolve.fallback = {
+        ...config.resolve.fallback,
+        fs: false,
+        path: false,
+        crypto: false,
+      };
+    }
+    // Bỏ qua parse các file .mjs/.wasm gây Syntax Error của onnxruntime-web
+    config.module.rules.push({
+      test: /\.mjs$/,
+      include: /node_modules/,
+      type: "javascript/auto",
+    });
+    return config;
   },
-  typescript: {
-    ignoreBuildErrors: false,
+  experimental: {
+    serverComponentsExternalPackages: ["onnxruntime-node", "onnxruntime-web"],
   },
 };
 
