@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import { removeBackground } from "@imgly/background-removal";
 
 interface Props {
   sku: string;
@@ -19,11 +18,9 @@ async function processToWhiteSquare510(blob: Blob): Promise<Blob> {
   canvas.height = TARGET_SIZE;
   const ctx = canvas.getContext("2d")!;
 
-  // Đổ nền trắng tinh 510x510px
   ctx.fillStyle = "#FFFFFF";
   ctx.fillRect(0, 0, TARGET_SIZE, TARGET_SIZE);
 
-  // Chừa viền đệm nhẹ (padding 20px) để sản phẩm cân đối ở giữa
   const maxInner = TARGET_SIZE - 40;
   const scale = Math.min(maxInner / img.width, maxInner / img.height);
   const drawW = img.width * scale;
@@ -65,12 +62,28 @@ export function ProductImageUploader({ sku, images, onChange }: Props) {
     try {
       for (let i = 0; i < targets.length; i++) {
         const file = targets[i];
-        setStatusText(`(${i + 1}/${targets.length}) Đang xóa nền AI...`);
-        const noBgBlob = await removeBackground(file);
+        let processedBlob: Blob = file;
 
+        // Bước 1: Thử xóa nền AI (dynamic import + Object URL để tránh lỗi e.replace)
+        try {
+          setStatusText(`(${i + 1}/${targets.length}) Đang xóa nền AI...`);
+          const { removeBackground } = await import("@imgly/background-removal");
+          const objectUrl = URL.createObjectURL(file);
+          try {
+            processedBlob = await removeBackground(objectUrl);
+          } finally {
+            URL.revokeObjectURL(objectUrl);
+          }
+        } catch (bgErr) {
+          console.warn("Bỏ qua xóa nền AI, dùng ảnh gốc:", bgErr);
+          setStatusText(`(${i + 1}/${targets.length}) Giữ ảnh gốc, đang căn khung 510×510px...`);
+        }
+
+        // Bước 2: Đóng khung nền trắng 510x510px & nén WebP
         setStatusText(`(${i + 1}/${targets.length}) Đang thiết kế khung trắng 510×510px...`);
-        const webp510 = await processToWhiteSquare510(noBgBlob);
+        const webp510 = await processToWhiteSquare510(processedBlob);
 
+        // Bước 3: Đẩy lên Cloudflare R2
         setStatusText(`(${i + 1}/${targets.length}) Đang đẩy lên Cloudflare R2...`);
         const formData = new FormData();
         formData.append("file", webp510, `${sku || "sp"}-${Date.now()}.webp`);
@@ -137,7 +150,6 @@ export function ProductImageUploader({ sku, images, onChange }: Props) {
         />
       </div>
 
-      {/* Vùng bấm Ctrl+V dán trực tiếp */}
       <div
         tabIndex={0}
         onPaste={handlePaste}
@@ -153,7 +165,6 @@ export function ProductImageUploader({ sku, images, onChange }: Props) {
         )}
       </div>
 
-      {/* Lưới hiển thị tối đa 8 ảnh */}
       {images.length > 0 && (
         <div className="grid grid-cols-4 gap-2.5">
           {images.map((url, idx) => (
