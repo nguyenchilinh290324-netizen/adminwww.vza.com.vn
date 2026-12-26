@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { sql } from "@/lib/db";
 
@@ -42,6 +43,8 @@ export async function PUT(
       WHERE id = ${Number(params.id)}
       RETURNING *
     `;
+    revalidatePath("/");
+if (body.slug) revalidatePath(`/san-pham/${body.slug}`);
     return NextResponse.json({ product: rows[0] });
   } catch (error) {
     return NextResponse.json({ error: String(error) }, { status: 500 });

@@ -1,19 +1,48 @@
+import { unstable_noStore as noStore } from "next/cache";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { sql } from "@/lib/db";
 import { ProductGallery } from "@/components/ProductGallery";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+export const fetchCache = "force-no-store";
+
 type Props = { params: { slug: string } };
 
+function normalizeUrl(url: string): string {
+  const s = url.trim();
+  if (!s) return "";
+  if (s.startsWith("//")) return `https:${s}`;
+  return s;
+}
+
 function extractImages(product: Record<string, any>): string[] {
-  if (Array.isArray(product.images) && product.images.length > 0) {
-    return product.images.filter(Boolean).slice(0, 8);
+  const raw = product.images;
+  let list: string[] = [];
+
+  if (Array.isArray(raw)) {
+    list = raw.map((x) => normalizeUrl(String(x || ""))).filter(Boolean);
+  } else if (typeof raw === "string" && raw.trim()) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        list = parsed.map((x) => normalizeUrl(String(x || ""))).filter(Boolean);
+      }
+    } catch {
+      const single = normalizeUrl(raw);
+      if (single) list = [single];
+    }
   }
-  return product.image_url ? [product.image_url] : [];
+
+  if (list.length > 0) return list.slice(0, 8);
+  const mainImg = normalizeUrl(String(product.image_url || ""));
+  return mainImg ? [mainImg] : [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  noStore();
   const rows = await sql`SELECT * FROM products WHERE slug = ${params.slug} LIMIT 1`;
   const product = rows[0];
   if (!product) return { title: "Không tìm thấy sản phẩm" };
@@ -24,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${product.name_vi} (${product.part_number})`,
     description: product.highlight_vi,
     openGraph: {
-      title: `${product.name_vi} | VZA.VN`,
+      title: `${product.name_vi} | VZA.COM.VN`,
       description: product.highlight_vi,
       images: gallery.length > 0 ? gallery : [],
     },
@@ -32,6 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProductDetailPage({ params }: Props) {
+  noStore();
   const rows = await sql`SELECT * FROM products WHERE slug = ${params.slug} LIMIT 1`;
   const product = rows[0];
   if (!product) notFound();
@@ -53,7 +83,7 @@ export default async function ProductDetailPage({ params }: Props) {
       "@type": "Offer",
       availability: "https://schema.org/InStock",
       priceCurrency: "VND",
-      url: `https://www.vza.vn/san-pham/${product.slug}`,
+      url: `https://www.vza.com.vn/san-pham/${product.slug}`,
     },
   };
 
